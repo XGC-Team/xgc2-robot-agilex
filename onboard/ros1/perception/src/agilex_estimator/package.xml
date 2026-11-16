@@ -8,5 +8,5 @@
   <buildtool_depend>catkin</buildtool_depend>
   <exec_depend>estimator_vrpn_ugv_state</exec_depend>
   <exec_depend>roslaunch</exec_depend>
-  <exec_depend>xgc2_vrpn_relay</exec_depend>
+  <exec_depend>vrpn_client_ros</exec_depend>
 </package>

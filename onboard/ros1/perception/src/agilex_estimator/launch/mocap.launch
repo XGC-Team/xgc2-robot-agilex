@@ -4,9 +4,17 @@
   <arg name="port" default="3883" />
   <arg name="tracker" default="pose_0" />
 
-  <include file="$(find xgc2_vrpn_relay)/launch/vrpn.launch">
-    <arg name="server" value="$(arg server)" />
-    <arg name="port" value="$(arg port)" />
-    <arg name="tracker" value="$(arg tracker)" />
-  </include>
+  <node pkg="vrpn_client_ros" type="vrpn_client_node" name="vrpn_client_node"
+        output="screen">
+    <rosparam subst_value="true">
+      server: $(arg server)
+      port: $(arg port)
+      update_frequency: 100.0
+      frame_id: world
+      use_server_time: false
+      broadcast_tf: false
+      refresh_tracker_frequency: 0.0
+      trackers: ["$(arg tracker)"]
+    </rosparam>
+  </node>
 </launch>
